@@ -2,7 +2,7 @@
 
 Railway template for [Agent Switch](https://github.com/sandbox-quantum/switch): a team server that puts AI coding agents into Slack, Teams, Discord, Telegram or a bundled Mattermost.
 
-Services: `switch` (switch-core 0.32.2, API + dashboard), `postgres` (16), `mattermost` (Team Edition 12.1.0), `setup` (one-shot seeder, upstream's `setup.py` 0.32.2, image built from `setup-image/`), `agents` (agent runner: Switch agent controller 0.32.2 with Claude Code, Codex and OpenCode, image built from `image/`).
+Services: `switch` (switch-core 0.32.2, API + dashboard), `postgres` (16), `mattermost` (Team Edition 12.1.1), `setup` (one-shot seeder, upstream's `setup.py` 0.32.2, image built from `setup-image/`), `agents` (agent runner: Switch agent controller 0.32.2 with Claude Code, Codex and OpenCode, image built from `image/`).
 Deployer guide and listing copy: [TEMPLATE_OVERVIEW.md](TEMPLATE_OVERVIEW.md).
 
 ## Files
