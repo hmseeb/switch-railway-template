@@ -2,7 +2,7 @@
 
 Railway template for [Agent Switch](https://github.com/sandbox-quantum/switch): a team server that puts AI coding agents into Slack, Teams, Discord, Telegram or a bundled Mattermost.
 
-Services: `switch` (switch-core 0.33.3, API + dashboard), `postgres` (16), `mattermost` (Team Edition 12.2.0), `setup` (one-shot seeder, upstream's `setup.py` 0.33.3, image built from `setup-image/`), `agents` (agent runner: Switch agent controller 0.33.3 with Claude Code, Codex and OpenCode, image built from `image/`).
+Services: `switch` (switch-core 0.33.3, API + dashboard), `postgres` (16), `mattermost` (Team Edition 12.2.0), `setup` (seeder that idles once done, upstream's `setup.py` 0.33.3, image built from `setup-image/`), `agents` (agent runner: Switch agent controller 0.33.3 with Claude Code, Codex and OpenCode, image built from `image/`).
 Deployer guide and listing copy: [TEMPLATE_OVERVIEW.md](TEMPLATE_OVERVIEW.md).
 
 ## Files
@@ -21,6 +21,7 @@ Deployer guide and listing copy: [TEMPLATE_OVERVIEW.md](TEMPLATE_OVERVIEW.md).
 | `status.py` | Deployment status per service. |
 | `test/versions.py` | Version contract: every image on the target release and pullable, build files agree with tags. |
 | `test/boot.sh` | Local contract test for `boot.py` against the pinned image (Docker). |
+| `test/setup_idle.py` | setup never exits: success or failure, `setup_boot.py` idles afterwards (no Docker; stub httpx). |
 | `test/setup_boot.sh` | Contract test for `setup_boot.py` in the pinned setup image (Docker). |
 | `test/mattermost_race.sh` | Boot race (Docker): mattermost started before Postgres must wait, not crash (crashes cost template health), and a System Console change must survive a restart. |
 | `test/agent_run.py` | Real agent turn: creates a managed Claude agent on a machine and asserts its Mattermost answer. Needs the machine signed in to Claude. |

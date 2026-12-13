@@ -161,8 +161,11 @@ dep = rw.gql("mutation($s:String!,$e:String!){serviceInstanceDeployV2(serviceId:
 for _ in range(40):
     time.sleep(15)
     logs = [x["message"] for x in rw.gql("query($d:String!){deploymentLogs(deploymentId:$d,limit:60){message}}", {"d": dep})["deploymentLogs"]]
-    if any("Setup complete" in x or "Traceback" in x for x in logs):
+    if any("setup complete, idling" in x or "Traceback" in x or "setup-boot: attempt" in x for x in logs):
         break
-assert any("Setup complete" in x for x in logs) and not any("Traceback" in x for x in logs), "\n".join(logs[-15:])
-print("setup rerun completed")
+bad = [x for x in logs if "Traceback" in x or "setup-boot: attempt" in x or "SETUP FAILED" in x]
+assert any("setup complete, idling" in x for x in logs) and not bad, "\n".join(logs[-15:])
+st = rw.gql("query($d:String!){deployment(id:$d){status deploymentStopped}}", {"d": dep})["deployment"]
+assert st == {"status": "SUCCESS", "deploymentStopped": False}, f"setup must stay up after seeding: {st}"
+print("setup rerun completed, still running")
 print("RERUN PASS")

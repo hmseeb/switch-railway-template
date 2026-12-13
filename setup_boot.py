@@ -15,10 +15,18 @@ and what was typed is kept as the team's display name.
 After seeding, it switches Mattermost Calls on for everyone (the plugin's
 DefaultEnabled has no env variable), once: an admin who turns it off later keeps
 it off. Config lives on Mattermost's volume (MM_CONFIG), so it survives redeploys.
+
+It never exits: success or failure, it idles afterwards (see main()).
+test/setup_idle.py checks that.
 """
 import os
 import re
 import runpy
+import signal
+import sys
+import threading
+import time
+import traceback
 
 import httpx
 
@@ -71,6 +79,45 @@ def enable_calls_by_default():
     print("setup-boot: Calls enabled for everyone", flush=True)
 
 
+def seed():
+    """One full seeding pass. Returns True on success, False on failure (logged)."""
+    try:
+        runpy.run_path(os.environ.get("SETUP_SCRIPT", "/setup.py"), run_name="__main__")
+    except SystemExit as e:  # upstream exits 1 on failure; tolerate an explicit exit 0
+        if e.code not in (0, None):
+            print(f"setup-boot: seeder exited with {e.code}", flush=True)
+            return False
+    except Exception:
+        traceback.print_exc()
+        return False
+    try:
+        enable_calls_by_default()
+    except Exception:
+        traceback.print_exc()
+        return False
+    return True
+
+
+def main():
+    """Never exit. Every container exit is a data point against template health, and a
+    failing seeder under ON_FAILURE used to exit up to 10 times in a row (Agent Switch
+    fell to 29%). Retry in-process, then idle with the result in the logs. Editing any
+    setup variable redeploys this service, which reruns the seeder."""
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    attempts = int(os.environ.get("SETUP_ATTEMPTS", "5"))
+    wait = float(os.environ.get("SETUP_RETRY_SECONDS", "30"))
+    for n in range(1, attempts + 1):
+        if seed():
+            print("setup-boot: setup complete, idling (nothing else to do; this service stays up on purpose)", flush=True)
+            break
+        print(f"setup-boot: attempt {n}/{attempts} failed", flush=True)
+        if n < attempts:
+            time.sleep(wait)
+    else:
+        print(f"setup-boot: SETUP FAILED after {attempts} attempts; see the errors above. "
+              "Fix the setup variables; saving a change reruns setup. Idling.", flush=True)
+    threading.Event().wait()
+
+
 if __name__ == "__main__":
-    runpy.run_path("/setup.py", run_name="__main__")
-    enable_calls_by_default()
+    main()

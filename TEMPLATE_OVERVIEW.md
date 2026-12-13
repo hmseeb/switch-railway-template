@@ -9,7 +9,7 @@ This template runs a Switch team server: the one address everyone's Switch Conso
 - **switch**: the Switch server (API, agent event streams, MCP server and the admin dashboard on one URL)
 - **postgres**: rooms, messages, files and accounts
 - **mattermost**: a bundled chat app, already connected, so there is a working room on day one without a Slack admin
-- **setup**: a one-shot job that creates your Mattermost accounts and team, connects Mattermost to Switch, and links your accounts. It shows Completed when done.
+- **setup**: a one-shot job that creates your Mattermost accounts and team, connects Mattermost to Switch, and links your accounts. It stays running afterwards, and its logs end with `setup complete`.
 - **agents**: a machine that runs your agents on Railway, around the clock, with Claude Code, Codex and OpenCode installed. It enrolls itself with Switch as the machine `railway`, and you sign it in to your own Claude or ChatGPT subscription from a web page. No terminal on the server, no laptop that has to stay awake.
 
 Every image is pinned to Switch 0.33.3, so a redeploy never pulls a surprise upgrade.
@@ -27,6 +27,7 @@ Every image is pinned to Switch 0.33.3, so a redeploy never pulls a surprise upg
 - The agent runner and setup images (Switch agent controller 0.33.3, Claude Code, Codex, OpenCode; Switch's own seeder), built from the template repository
 - Mattermost Team Edition 12.2 on a Railway volume
 - Switch server images from GitHub Container Registry
+- A Hobby or Pro plan. Idle, the five services use about 1.1 GB of RAM together, but one agent turn took the `agents` service to 2 GB in testing, more than the Free (0.5 GB) and Trial (1 GB) per-service limits.
 
 ### Deployment Dependencies
 
@@ -42,7 +43,7 @@ Every image is pinned to Switch 0.33.3, so a redeploy never pulls a surprise upg
 
 **First login (about 3 minutes after deploy)**
 
-Wait until `switch` and `mattermost` are green and `setup` shows Completed. Your logins, with each password in that service's Variables tab:
+Wait until `switch` and `mattermost` are green and the `setup` logs end with `setup complete` (about two minutes). Your logins, with each password in that service's Variables tab:
 
 | Sign in to | URL | User | Password variable |
 |---|---|---|---|
