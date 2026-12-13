@@ -2,7 +2,7 @@
 """Real agent turn on a deployed project: a managed Claude agent placed on an enrolled
 machine answers the owner's Mattermost question with an actual model reply.
 
-Usage: agent_run.py <projectId> <machine name> [model]
+Usage: agent_run.py <projectId> <machine name> [model] [provider]
 Needs the machine signed in to Claude (ANTHROPIC_API_KEY / CLAUDE_CODE_OAUTH_TOKEN / connect page).
 """
 import json
@@ -18,6 +18,7 @@ import rw  # noqa: E402
 
 pid, machine = sys.argv[1], sys.argv[2]
 model = sys.argv[3] if len(sys.argv) > 3 else "haiku"
+provider = sys.argv[4] if len(sys.argv) > 4 else "claude"  # opencode + opencode/big-pickle needs no key
 p = rw.gql("query($id:String!){project(id:$id){environments{edges{node{id}}} services{edges{node{id name}}}}}", {"id": pid})["project"]
 env = p["environments"]["edges"][0]["node"]["id"]
 svc = {e["node"]["name"]: e["node"]["id"] for e in p["services"]["edges"]}
@@ -41,7 +42,7 @@ step("create a managed Claude agent on it")
 name = f"railway-claude-{uuid.uuid4().hex[:5]}"
 r = gw.post("/gateway/management/agents", json={
     "name": name, "description": "template agent-run test", "controller_id": ctrl["id"], "desired_state": "running",
-    "definition": {"provider": "claude", "model": model, "instructions": "Answer in one short sentence."}})
+    "definition": {"provider": provider, "model": model, "instructions": "Answer in one short sentence."}})
 assert r.status_code == 201, (r.status_code, r.text[:500])
 agent = r.json()
 agent_id = agent.get("id") or agent.get("agent_id") or agent["agent"]["id"]

@@ -7,6 +7,11 @@ and must complete again. Credentials come from the
 project's Railway variables and are never printed.
 
 Usage: journey.py <projectId>
+
+KNOWN GAP since 0.33: the register-known agent made here has no owner, and Switch now refuses
+to bring an ownerless agent into a room ("it doesn't take requests from you"), so the room
+steps fail with 403. The same path is proven with a managed agent by test/agent_run.py
+(use `opencode/big-pickle opencode` for a keyless real run).
 """
 import json
 import pathlib
