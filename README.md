@@ -2,7 +2,7 @@
 
 Railway template for [Agent Switch](https://github.com/sandbox-quantum/switch): a team server that puts AI coding agents into Slack, Teams, Discord, Telegram or a bundled Mattermost.
 
-Services: `switch` (switch-core 0.32.2, API + dashboard), `postgres` (16), `mattermost` (Team Edition 12.1.1), `setup` (one-shot seeder, upstream's `setup.py` 0.32.2, image built from `setup-image/`), `agents` (agent runner: Switch agent controller 0.32.2 with Claude Code, Codex and OpenCode, image built from `image/`).
+Services: `switch` (switch-core 0.33.3, API + dashboard), `postgres` (16), `mattermost` (Team Edition 12.2.0), `setup` (one-shot seeder, upstream's `setup.py` 0.33.3, image built from `setup-image/`), `agents` (agent runner: Switch agent controller 0.33.3 with Claude Code, Codex and OpenCode, image built from `image/`).
 Deployer guide and listing copy: [TEMPLATE_OVERVIEW.md](TEMPLATE_OVERVIEW.md).
 
 ## Files
@@ -29,4 +29,4 @@ Deployer guide and listing copy: [TEMPLATE_OVERVIEW.md](TEMPLATE_OVERVIEW.md).
 
 ## Upgrading
 
-Bump together: the `switch-core` tag in `template.json`, `SWITCH_VERSION` and `SETUP_SHA256` in `setup-image/Dockerfile`, `CONTROLLER_VERSION` in `image/Dockerfile` (check upstream's release notes for a signing-key change: 0.32.2 has to be installed with 0.32.1's `install.sh`), both `VERSION` files and the two wrapper tags in `template.json`. Run `test/versions.py` (red until the images are pushed), `SWITCH_VERSION=<new> test/boot.sh`, `test/setup_boot.sh` and `test/mattermost_race.sh`. Push to `main` to build the wrapper images (a `VERSION` already on GHCR is skipped, never rebuilt). Then `python3 upsert.py`, `python3 deploy_as_stranger.py <template code> <My Projects id>`, `test/journey.py <project>`, and `test/agent_run.py <project> railway` after giving `agents` an `ANTHROPIC_API_KEY`.
+Bump together: the `switch-core` tag in `template.json`, `SWITCH_VERSION` and `SETUP_SHA256` in `setup-image/Dockerfile`, `CONTROLLER_VERSION` in `image/Dockerfile` (check upstream's release notes for a signing-key change: 0.32.2 had to be installed with 0.32.1's `install.sh`; 0.33.3 installs with its own), both `VERSION` files and the two wrapper tags in `template.json`. Run `test/versions.py` (red until the images are pushed), `SWITCH_VERSION=<new> test/boot.sh`, `test/setup_boot.sh` and `test/mattermost_race.sh`. Push to `main` to build the wrapper images (a `VERSION` already on GHCR is skipped, never rebuilt). Then `python3 upsert.py`, `python3 deploy_as_stranger.py <template code> <My Projects id>`, `test/journey.py <project>`, and `test/agent_run.py <project> railway` after giving `agents` an `ANTHROPIC_API_KEY`.

@@ -6,8 +6,8 @@
 # be confirmed (CHOO-3881), and only the 0.32 seeder confirms the owner's link.
 FROM python:3.12-slim
 
-ARG SWITCH_VERSION=0.32.2
-ARG SETUP_SHA256=2a579831b141922b226e61f2efab16301fe7c4508d003ca85bc0c281eb46a57b
+ARG SWITCH_VERSION=0.33.3
+ARG SETUP_SHA256=5b666f2df46978fd1ad72f9696815698b0e23ef59fb86f7b0b545b9bcb225867
 
 RUN pip install --no-cache-dir --quiet httpx==0.28.1 \
     && python - <<PY

@@ -13,8 +13,8 @@ import sys
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-SWITCH = os.environ.get("SWITCH", "0.32.2")
-MATTERMOST = os.environ.get("MATTERMOST", "12.1.1")
+SWITCH = os.environ.get("SWITCH", "0.33.3")
+MATTERMOST = os.environ.get("MATTERMOST", "12.2.0")
 REV = os.environ.get("REV", "r1")
 WANT = {
     "switch": f"ghcr.io/sandbox-quantum/switch-core:{SWITCH}",
@@ -67,7 +67,7 @@ sv = HERE / "setup-image/VERSION"
 check(sv.exists() and sv.read_text().strip() == f"{SWITCH}-{REV}", f"setup-image/VERSION == {SWITCH}-{REV}")
 readme = (HERE / "README.md").read_text()
 check(f"switch-core {SWITCH}" in readme and f"Team Edition {MATTERMOST}" in readme, "README names the versions")
-stale = [p for p in ("README.md", "TEMPLATE_OVERVIEW.md") if re.search(r"\b0\.31\.0\b|\b11\.9\.0\b", (HERE / p).read_text())]
+stale = [p for p in ("README.md", "TEMPLATE_OVERVIEW.md") if re.search(r"\b0\.32\.2\b|\b12\.1\.1\b", (HERE / p).read_text())]
 check(not stale, f"no 0.31.0 / 11.9.0 left in {stale or 'docs'}")
 
 print("PASS" if not fails else f"{len(fails)} FAILED")
