@@ -17,5 +17,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Pre-pull test images
+        run: docker pull -q postgres:16-alpine && docker pull -q curlimages/curl
       - name: Mattermost boot race and config persistence
         run: bash test/mattermost_race.sh
