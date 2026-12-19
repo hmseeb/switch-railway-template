@@ -3,6 +3,7 @@
 # Railway boots it (start command, SWITCH_BOOT variable, fresh Postgres).
 # Asserts: runtime role is created and unprivileged, /health/ready answers on
 # IPv4 and IPv6 from one socket, and a second boot (role already there) is clean.
+# Origin envs mirror template.json's public https URLs on a reserved fake host.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VERSION=${SWITCH_VERSION:-$(python3 -c 'import json;print(json.load(open("template.json"))["services"]["switch"]["source"]["image"].split(":")[-1])')}
@@ -18,6 +19,8 @@ boot() {
     -e SWITCH_BOOT="$(cat boot.py)" -e DB_HOST=$PG -e DB_PORT=5432 -e DB_NAME=switch \
     -e DB_USER=switch_app -e DB_PASSWORD="app'pw" -e DB_OWNER_USER=postgres -e DB_OWNER_PASSWORD=ownerpw \
     -e SERVER_HOST=:: -e COLLABORATION_CALLBACK_HOST=:: -e ID_SERVER_NAME=switch.test \
+    -e FRONTEND_BASE_URL=https://switch.test.invalid -e GATEWAY_PUBLIC_URL=https://switch.test.invalid \
+    -e MESSAGING_PUBLIC_URL=https://switch.test.invalid -e GATEWAY_COOKIE_SECURE=true \
     -e AGENT_REGISTRATION_TOKEN=regtoken -e SECRET_KEYS="k1:$(openssl rand -hex 32)" \
     -e GATEWAY_ADMIN_EMAIL=admin@example.com -e GATEWAY_ADMIN_PASSWORD=adminpw-adminpw \
     -e FEATURE_FLAGS_ENABLED=agent_management,agent_chats,switch_buddy,follow_the_conversation,service_connections \
