@@ -14,7 +14,7 @@ import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 SWITCH = os.environ.get("SWITCH", "0.33.3")
-MATTERMOST = os.environ.get("MATTERMOST", "12.2.0")
+MATTERMOST = os.environ.get("MATTERMOST", "12.2.1")
 REV = os.environ.get("REV", "r1")
 WANT = {
     "switch": f"ghcr.io/sandbox-quantum/switch-core:{SWITCH}",
