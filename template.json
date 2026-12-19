@@ -166,10 +166,11 @@
     "mattermost": {
       "icon": "https://cdn.simpleicons.org/mattermost",
       "source": {
+        "$note_bump_12_2_1": "2026-12-20 bump 12.2.0 -> 12.2.1 (released 2026-12-16, Medium to High severity security fixes; Docker Hub tag mattermost/mattermost-team-edition:12.2.1 verified). switch-core 0.33.4 not confirmed, so core and wrappers (0.33.3-r1) are unchanged. Upstream e2e runs Mattermost :latest against switch-core, and 12.2.1 is a security patch release, so the pair stays compatible.",
         "$note_bump_12_2": "2026-12-13 bump 12.1.1 -> 12.2.0 (only 12.2.x tag on Docker Hub; 12.2.0 is a minor release). Upstream e2e runs Mattermost :latest against switch-core, and 0.33.x changes nothing in the Mattermost bridge (changelog 0.33.0-0.33.3 reviewed), so the pair is compatible; verified empirically by test/journey.py on a scratch deploy.",
         "$note_bump": "2026-12-05 bump 12.1.0 -> 12.1.1 (released 2026-12-01, Medium severity security fixes). Upstream changelog states 'contains no database or functional changes'; docker hub tag mattermost/mattermost-team-edition:12.1.1 verified. switch-core 0.32.2 re-confirmed as latest stable (only 0.33.0-rc.* newer), so Switch wrappers (setup/agents 0.32.2-r1) are unchanged.",
         "$note": "Upstream pinned 11.9.0 because Switch Console embedded this Mattermost's web UI. 0.32 removed that embed, and upstream's e2e Mattermost runs :latest, so this follows the current stable release, pinned.",
-        "image": "mattermost/mattermost-team-edition:12.2.0"
+        "image": "mattermost/mattermost-team-edition:12.2.1"
       },
       "deploy": {
         "$note": "Restarts until switch's boot has created the mattermost database.",

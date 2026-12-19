@@ -25,7 +25,7 @@ Every image is pinned to Switch 0.33.3, so a redeploy never pulls a surprise upg
 
 - PostgreSQL 16 on a Railway volume
 - The agent runner and setup images (Switch agent controller 0.33.3, Claude Code, Codex, OpenCode; Switch's own seeder), built from the template repository
-- Mattermost Team Edition 12.2 on a Railway volume
+- Mattermost Team Edition 12.2.1 on a Railway volume
 - Switch server images from GitHub Container Registry
 - A Hobby or Pro plan. Idle, the five services use about 1.1 GB of RAM together, but one agent turn took the `agents` service to 2 GB in testing, more than the Free (0.5 GB) and Trial (1 GB) per-service limits.
 
